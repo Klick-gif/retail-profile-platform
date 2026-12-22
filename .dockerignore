@@ -1,0 +1,16 @@
+.git
+.venv
+.conda
+.cache
+.pytest_cache
+**/__pycache__
+frontend/node_modules
+frontend/dist
+artifacts
+.env
+data/state
+data/raw
+data/cleaned
+data/profiles
+data/segments
+data/reports
