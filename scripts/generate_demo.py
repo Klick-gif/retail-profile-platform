@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / "data"
 
 
-def generate():
+def generate(directory=ROOT):
     tables = {
         "member_system": ["user_id,phone,member_no,gender,age,city,occupation,income_level,register_time,member_level,points,data_update_time".split(",")],
         "offline_store": ["order_id,user_id,phone,member_no,gender,age,city,store_id,order_time,amount,quantity,category,payment_method,coupon_used,is_return".split(",")],
@@ -14,8 +14,8 @@ def generate():
         "service_records": ["record_id,user_id,phone,service_type,service_time,satisfaction".split(",")],
         "social_media": ["user_id,phone,platform_account,browse_count,collect_count,share_count,comment_count,last_active_time".split(",")],
     }
-    ROOT.mkdir(exist_ok=True)
-    if any((ROOT / f"{name}.csv").exists() for name in tables):
+    directory.mkdir(exist_ok=True)
+    if any((directory / f"{name}.csv").exists() for name in tables):
         raise SystemExit("已有业务文件，已停止生成以避免覆盖。")
     for i in range(1, 121):
         member, account = f"DEMO{i}", f"demo_account_{i}"
@@ -34,10 +34,9 @@ def generate():
             else:
                 tables["online_mall"].append([f"O{i}-{j}", account, f"1380000{i:04d}", account, *person, "教师", "中", *order])
     for name, rows in tables.items():
-        with (ROOT / f"{name}.csv").open("x", encoding="utf-8-sig", newline="") as stream:
+        with (directory / f"{name}.csv").open("x", encoding="utf-8-sig", newline="") as stream:
             csv.writer(stream).writerows(rows)
 
 
 if __name__ == "__main__":
     generate()
-

@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from main import app
 
 
-def seed():
+def seed(app=app):
     with TestClient(app) as client:
         existing = client.get('/api/segments').json()
         if not any(g['type'] == 'kmeans' and not g['stale'] for g in existing):

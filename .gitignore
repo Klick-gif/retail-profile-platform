@@ -21,3 +21,4 @@ docs/reports/
 *.docx
 /00_*.txt
 !data/upload_sample.csv
+data/demo/
