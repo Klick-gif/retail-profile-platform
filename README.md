@@ -4,6 +4,7 @@
 
 **Retail Analytics · 从五渠道数据到会员画像、分群与 A/B 营销评估**
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-D4A017.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
 ![Vue](https://img.shields.io/badge/Vue-3-42B883?logo=vuedotjs&logoColor=white)
@@ -183,6 +184,7 @@ retail-profile-platform/
 ├── compose.yaml              # 容器端口、配置与数据挂载
 ├── .dockerignore             # 排除本地构建上下文
 ├── .gitignore                # 排除密钥、业务数据及生成文件
+├── LICENSE                   # Apache License 2.0 许可证全文
 └── README.md                 # 当前使用指南
 ```
 
@@ -313,3 +315,7 @@ npm --prefix frontend run build
 原项目报告使用的是原始数据集。复现公开演示时，请以本文的启动检查为准。
 
 欢迎通过 [Issues](https://github.com/Klick-gif/retail-profile-platform/issues) 提交问题。请附上操作系统、启动方式、复现步骤和脱敏后的错误信息。提交 Pull Request 时，请说明功能变化和测试结果，界面改动可附截图。请勿上传真实会员信息、密钥或运行状态文件。
+
+## 开源许可证
+
+本项目采用 [Apache License 2.0](LICENSE) 开源。第三方依赖遵循各自的许可证。
